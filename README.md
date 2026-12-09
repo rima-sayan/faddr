@@ -29,6 +29,29 @@ Find ip address termination point:
 faddr 10.20.30.1
 ```
 
+## REST API
+
+The same install also ships a query daemon:
+
+```bash
+faddr-rest
+```
+
+It listens on `0.0.0.0:8000` by default. Host, port and worker count can be
+overridden through environment variables (`faddr_` prefix, `__` for nesting,
+a `.env` file is also read), e.g. `FADDR_API__HOST=127.0.0.1` or
+`FADDR_API__PORT=9000`.
+
+Offline API documentation is served by the daemon itself: Swagger UI at `/docs`
+and ReDoc at `/redoc`.
+
+API v0 endpoints (prefix `/api/v0`):
+
+- `GET /api/v0/?network=10.20.30.1` — find one network, pass
+  `include_static=true` to include static routes
+- `POST /api/v0/` with a JSON body such as
+  `{"networks": ["10.20.30.1"], "include_static": true}` — batch search
+
 ## Contributing
 
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
